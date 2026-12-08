@@ -1,0 +1,9 @@
+{
+  "title": "Firefly Roofs",
+  "width": 800,
+  "height": 448,
+  "startScene": "dusk",
+  "gravity": 900,
+  "pixelArt": false,
+  "background": "#2b2547"
+}

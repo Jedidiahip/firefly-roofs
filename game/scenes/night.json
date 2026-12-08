@@ -1,0 +1,137 @@
+{
+  "background": "#171a33",
+  "tileSize": 32,
+  "width": 2432,
+  "height": 448,
+  "tiles": [
+    "",
+    "",
+    "",
+    "",
+    "                       f                                  f",
+    "           f                      f            f",
+    "                  m         f                                    m",
+    "                           rrrr          m           f",
+    "  P f f          f         ####                    rrrr           f  f",
+    "rrrrrrrr       rrrrr       #w##         f f        ####       rrrrrrrrrrrrrr",
+    "########       #####       ####       rrrrrr       #w##       ##############",
+    "#w##w###       #w###       #w##       ######       ####       #w##w##w##w###",
+    "########       #####       ####       #w##w#       #w##       ##############",
+    "########       #####       ####       ######       ####       ##############"
+  ],
+  "legend": {
+    "r": {
+      "tag": "ground",
+      "color": "#3d4a73"
+    },
+    "#": {
+      "tag": "ground",
+      "color": "#10122a"
+    },
+    "w": {
+      "tag": "ground",
+      "color": "#2a2f55"
+    },
+    "P": {
+      "id": "player",
+      "tag": "player",
+      "body": "dynamic",
+      "w": 20,
+      "h": 28,
+      "color": "#e8e2d0",
+      "script": "player",
+      "collides": [
+        "ground"
+      ],
+      "depth": 5
+    },
+    "f": {
+      "tag": "firefly",
+      "kind": "circle",
+      "w": 14,
+      "h": 14,
+      "color": "#ffe27a",
+      "body": "none",
+      "overlaps": [
+        "player"
+      ],
+      "script": "firefly",
+      "depth": 4
+    },
+    "m": {
+      "tag": "moth",
+      "w": 26,
+      "h": 12,
+      "color": "#b9a7d6",
+      "body": "none",
+      "overlaps": [
+        "player"
+      ],
+      "script": "moth",
+      "props": {
+        "reach": 56,
+        "speed": 1.6
+      },
+      "depth": 4
+    }
+  },
+  "entities": [
+    {
+      "id": "window",
+      "tag": "goal",
+      "kind": "box",
+      "x": 2352,
+      "y": 256,
+      "w": 44,
+      "h": 64,
+      "color": "#3a3550",
+      "body": "none",
+      "overlaps": [
+        "player"
+      ],
+      "script": "window",
+      "props": {
+        "need": 5
+      },
+      "depth": 1
+    },
+    {
+      "id": "lantern",
+      "kind": "circle",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 10,
+      "color": "#5b5570",
+      "script": "lantern",
+      "depth": 6
+    },
+    {
+      "id": "count",
+      "kind": "text",
+      "x": 400,
+      "y": 26,
+      "text": "",
+      "fontSize": 20,
+      "color": "#ffe27a",
+      "script": "count",
+      "props": {
+        "need": 5
+      },
+      "depth": 20
+    },
+    {
+      "id": "hint",
+      "kind": "text",
+      "x": 400,
+      "y": 72,
+      "text": "Jump again in the air: it spends one firefly",
+      "fontSize": 16,
+      "color": "#cfc8e6",
+      "depth": 19
+    }
+  ],
+  "camera": {
+    "follow": "player"
+  }
+}

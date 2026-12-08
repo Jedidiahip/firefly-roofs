@@ -1,0 +1,122 @@
+{
+  "background": "#4a3a5e",
+  "tileSize": 32,
+  "width": 1920,
+  "height": 448,
+  "tiles": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "                    f",
+    "           f                f",
+    "               f                           f",
+    "                      rrrrr                       rrrrrrrrrr",
+    "  P   f      rrrrrr   #####       f      rrrrr    ##########",
+    "rrrrrrrrrr   ######   #w###    rrrrrr    #####    #w##w##w##",
+    "##########   #w##w#   #####    ######    #w###    ##########",
+    "#w##w##w##   ######   #w###    #w##w#    #####    #w##w##w##",
+    "##########   ######   #####    ######    #####    ##########"
+  ],
+  "legend": {
+    "r": {
+      "tag": "ground",
+      "color": "#8a5a5f"
+    },
+    "#": {
+      "tag": "ground",
+      "color": "#2c2440"
+    },
+    "w": {
+      "tag": "ground",
+      "color": "#54405c"
+    },
+    "P": {
+      "id": "player",
+      "tag": "player",
+      "body": "dynamic",
+      "w": 20,
+      "h": 28,
+      "color": "#e8e2d0",
+      "script": "player",
+      "collides": [
+        "ground"
+      ],
+      "depth": 5
+    },
+    "f": {
+      "tag": "firefly",
+      "kind": "circle",
+      "w": 14,
+      "h": 14,
+      "color": "#ffe27a",
+      "body": "none",
+      "overlaps": [
+        "player"
+      ],
+      "script": "firefly",
+      "depth": 4
+    }
+  },
+  "entities": [
+    {
+      "id": "window",
+      "tag": "goal",
+      "kind": "box",
+      "x": 1840,
+      "y": 224,
+      "w": 44,
+      "h": 64,
+      "color": "#3a3550",
+      "body": "none",
+      "overlaps": [
+        "player"
+      ],
+      "script": "window",
+      "props": {
+        "need": 4,
+        "next": "night"
+      },
+      "depth": 1
+    },
+    {
+      "id": "lantern",
+      "kind": "circle",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 10,
+      "color": "#5b5570",
+      "script": "lantern",
+      "depth": 6
+    },
+    {
+      "id": "count",
+      "kind": "text",
+      "x": 400,
+      "y": 26,
+      "text": "",
+      "fontSize": 20,
+      "color": "#ffe27a",
+      "script": "count",
+      "props": {
+        "need": 4
+      },
+      "depth": 20
+    },
+    {
+      "id": "hint",
+      "kind": "text",
+      "x": 400,
+      "y": 72,
+      "text": "Arrows or A/D to run, Up or Space to jump",
+      "fontSize": 16,
+      "color": "#cfc8e6",
+      "depth": 19
+    }
+  ],
+  "camera": {
+    "follow": "player"
+  }
+}
